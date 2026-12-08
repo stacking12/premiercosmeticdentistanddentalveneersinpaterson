@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmetic Dentist | Veneers Teeth NJ - Paterson, NJ</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #0B111E;
+      --bg-card: #151D2A;
+      --bg-card-hover: #1C2738;
+      --accent-blue: #0088FF;
+      --accent-cyan: #00D1FF;
+      --text-white: #FFFFFF;
+      --text-gray: #94A3B8;
+      --border-color: #222F43;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(11, 17, 30, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span {
+      color: var(--accent-cyan);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-gray);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.3s;
+    }
+
+    .btn-call:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-gray);
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: white;
+      padding: 0.8rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: white;
+      padding: 0.8rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .hours-tag {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+
+    /* Section Global */
+    section {
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-content p {
+      color: var(--text-gray);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-content a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .about-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-white);
+    }
+
+    .about-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+    }
+
+    /* Cards Grid (Services & Why Choose) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      border-radius: 12px;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .card:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateY(-5px);
+    }
+
+    .card h3, .card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--text-white);
+    }
+
+    .card p {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .faq-answer {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-info p, .contact-info ul {
+      color: var(--text-gray);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info ul {
+      list-style: none;
+    }
+
+    .contact-info li {
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-info strong {
+      color: var(--text-white);
+    }
+
+    .map-container {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      min-height: 350px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Keywords / Related Searches */
+    .keywords-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      list-style: none;
+    }
+
+    .keywords-list li {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      color: var(--text-gray);
+      font-size: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#home" class="logo-container">
+        <img src="https://cliftonsdentist.com/wp-content/uploads/2024/11/Vector-1.svg" alt="Veneers Teeth NJ Logo" class="logo-img">
+        <span class="logo-text">Veneers Teeth <span>NJ</span></span>
+      </a>
+      <nav>
+        <a href="#about">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div>
+        <a href="tel:9733214005" class="btn-call">Call 973-321-4005</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <h1 class="hero-title">Premier Cosmetic Dentist &amp; Dental Veneers in Paterson, NJ</h1>
+      <p class="hero-subtitle">Transform your smile with Paterson's trusted Cosmetic Dentist. We offer custom porcelain veneers, composite veneers, ceramic veneers, and complete smile makeovers.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#contact" class="btn-secondary">Book Consultation</a>
+      </div>
+      <div class="hours-tag">Hours: Mon – Fri: 9:00 AM – 5:00 PM</div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-container">
+        <h2 class="section-title">About Our Cosmetic Dental Practice</h2>
+        <div class="about-grid">
+          <div class="about-content">
+            <p>At <strong>Veneers Teeth NJ</strong>, led by experienced dental professionals, we specialize in enhancing smiles through modern techniques and high-quality materials. As a leading <a href="http://drdoktorman.com/"><strong>Cosmetic Dentist</strong></a> in Paterson, NJ, our focus is on creating natural, radiant, and durable smiles tailored to your unique facial features.</p>
+            <p>Whether you need to correct chipped teeth, close gaps, or achieve a complete transformation, visit our practice or view our location on <a href="https://www.google.com/maps?cid=17382202243705092932" target="_blank" rel="noopener"><strong>Google Maps</strong></a> to get started on your dream smile.</p>
+            <ul class="about-list">
+              <li>Customized smile design &amp; consultation</li>
+              <li>State-of-the-art dental technology &amp; materials</li>
+              <li>Gentle, patient-focused cosmetic care</li>
+            </ul>
+          </div>
+          <div class="about-image">
+            <img src="https://cliftonsdentist.com/wp-content/uploads/2026/03/Family-Dentist-in-Clifton-NJ-450x300.jpg" alt="Cosmetic Dentist in Paterson NJ">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>Porcelain Veneers</h3>
+            <p>Durable, stain-resistant porcelain shells custom-made to fit over your teeth, providing a seamless and long-lasting, natural-looking aesthetic.</p>
+          </div>
+          <div class="card">
+            <h3>Composite Veneers</h3>
+            <p>An affordable, single-visit solution using high-quality tooth-colored resin to reshape, repair, and enhance your smile efficiently.</p>
+          </div>
+          <div class="card">
+            <h3>Ceramic Veneers</h3>
+            <p>Ultra-thin, premium ceramic restorations designed to mimic the exact light reflection and translucent translucency of natural enamel.</p>
+          </div>
+          <div class="card">
+            <h3>Smile Makeover Veneers</h3>
+            <p>Comprehensive cosmetic transformations utilizing tailored teeth veneers to align, brighten, and perfect your entire smile line.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why">
+      <div class="section-container">
+        <h2 class="section-title">Why Choose Veneers Teeth NJ?</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <h4>Experienced Cosmetic Dentist</h4>
+            <p>Our skilled dental team specializes in precision veneer placements and personalized aesthetic dentistry tailored to your goals.</p>
+          </div>
+          <div class="card">
+            <h4>Custom Veneers Precision</h4>
+            <p>We craft each veneer with exact proportions, shading, and contours to blend flawlessly with your natural teeth.</p>
+          </div>
+          <div class="card">
+            <h4>Modern &amp; Comfortable Care</h4>
+            <p>Utilizing advanced dental technology and gentle techniques to ensure a painless, comfortable, and efficient treatment experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+      <div class="section-container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">What is involved in the Veneer Placement process?</div>
+            <div class="faq-answer">Veneer placement typically involves an initial consultation, minor tooth preparation, digital impressions, and placing temporary veneers. Once your custom veneers are crafted, they are permanently bonded and polished to perfection.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How do Custom Veneers differ from standard cosmetic procedures?</div>
+            <div class="faq-answer">Custom veneers are handcrafted specifically for your unique dental structure, facial symmetry, and shade preferences. They provide a precise fit and natural appearance unmatched by pre-made solutions.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Am I a good candidate for Smile Makeover Veneers?</div>
+            <div class="faq-answer">If you have discolored, chipped, misaligned, worn down, or gapped teeth, you are likely an ideal candidate. A consultation with our cosmetic dentist will determine the best plan for your overall oral health and cosmetic goals.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What is the difference between Porcelain Veneers and Composite Veneers?</div>
+            <div class="faq-answer">Porcelain veneers offer superior stain resistance, durability, and a lifelike translucent appearance lasting 10-15+ years. Composite veneers are direct resin treatments completed in a single visit, offering a quick and budget-friendly alternative.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How long do Dental Veneers last and how do I care for them?</div>
+            <div class="faq-answer">With proper oral hygiene, routine dental checkups, and avoiding biting on hard objects, high-quality porcelain and ceramic veneers can last 10 to 20 years. Care for them just as you would natural teeth with brushing and flossing.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-container">
+        <h2 class="section-title">Contact Information</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p><strong>Business Name:</strong> Veneers Teeth NJ</p>
+            <ul>
+              <li><strong>Address:</strong> 22 Mill St #110, Paterson, NJ 07505</li>
+              <li><strong>Phone:</strong> <a href="tel:9733214005">973-321-4005</a></li>
+              <li><strong>Website:</strong> <a href="http://drdoktorman.com/" target="_blank" rel="noopener">http://drdoktorman.com/</a></li>
+            </ul>
+          </div>
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3014.980506435064!2d-74.178097!3d40.9161733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2fd0aca70a759%3A0xf139fcd8860a3b44!2sVeneers%20Teeth%20NJ!5e0!3m2!1sen!2s!4v1791481445119!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keywords / Related Searches Section -->
+    <section>
+      <div class="section-container">
+        <h3 style="text-align: center; font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-gray);">Related Services &amp; Keywords</h3>
+        <ul class="keywords-list">
+          <li>Cosmetic Dentist</li>
+          <li>Dental Veneers</li>
+          <li>Porcelain Veneers</li>
+          <li>Composite Veneers</li>
+          <li>Ceramic Veneers</li>
+          <li>Teeth Veneers</li>
+          <li>Veneer Placement</li>
+          <li>Custom Veneers</li>
+          <li>Smile Makeover Veneers</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="section-container">
+      <p>© Veneers Teeth NJ — All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
